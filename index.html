@@ -3,118 +3,144 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Word of Mouth Beach Rental | Georgia Coast</title>
+    <title>VANGUARD ELITE PROPERTIES | Premium Coastal Rentals</title>
     <style>
         /* =========================================
-           1. TYBEE TIDE COLOR PALETTE & FONTS
+           1. PREMIUM PALETTE & TYPOGRAPHY
            ========================================= */
-        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Open+Sans:wght@300;400;600&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@300;400;500;600;700;800;900&display=swap');
 
         :root {
-            --canvas: #FFFFFF;         
-            --vibe: #A3B19B;           
-            --vibe-light: #e8ece6;     
-            --anchor: #4A5559;         
-            --text-dark: #1A2530;      
-            --action: #D99A5B;         
-            --action-hover: #c4874b;   
+            --van-blue: #0A1929;         
+            --van-green: #143026;        
+            --van-gold: #D4AF37;         
+            --contrast-light: #F8FAFC;   
+            --contrast-dark: #050A0F;    
+            --text-main: #1E293B;           
+            --text-muted: #64748B;
+            --text-inverse: #F1F5F9;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            scroll-behavior: smooth;
         }
 
         body {
-            font-family: 'Open Sans', sans-serif;
-            background-color: var(--canvas);
-            color: var(--anchor);
+            font-family: 'Inter', sans-serif;
+            background-color: var(--contrast-light);
+            color: var(--text-main);
             line-height: 1.6;
             overflow-x: hidden;
         }
 
         h1, h2, h3, h4, h5 {
             font-family: 'Montserrat', sans-serif;
-            color: var(--text-dark);
+            font-weight: 700;
         }
 
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
+        a { text-decoration: none; color: inherit; }
 
         .container {
-            max-width: 1250px;
+            max-width: 1400px;
             margin: 0 auto;
-            padding: 0 20px;
+            padding: 0 40px;
         }
 
-        /* Buttons */
+        /* =========================================
+           2. BUTTONS & HOVER EFFECTS
+           ========================================= */
         .btn {
-            background-color: var(--action);
-            color: #fff;
+            background-color: var(--van-gold);
+            color: var(--contrast-dark);
             padding: 14px 32px;
-            border-radius: 8px;
+            border-radius: 4px; 
             font-family: 'Montserrat', sans-serif;
             font-weight: 600;
-            font-size: 14px;
-            transition: all 0.3s ease;
+            font-size: 13px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
             display: inline-block;
             cursor: pointer;
-            border: none;
+            border: 1px solid var(--van-gold);
             text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
         }
         
         .btn:hover {
-            background-color: var(--action-hover);
+            background-color: transparent;
+            color: var(--van-gold);
             transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(217, 154, 91, 0.3);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2);
         }
 
         .btn-outline {
             background-color: transparent;
-            color: var(--action);
-            border: 2px solid var(--action);
+            color: var(--contrast-light);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: none;
         }
 
         .btn-outline:hover {
-            background-color: var(--action);
-            color: #fff;
+            background-color: var(--contrast-light);
+            color: var(--contrast-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 255, 255, 0.15);
         }
 
         /* =========================================
-           2. ADVANCED SCROLL ANIMATIONS
+           3. ADVANCED SCROLL ANIMATIONS
            ========================================= */
         .reveal {
             opacity: 0;
-            transform: translateY(40px);
-            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+            transform: translateY(40px) scale(0.98);
+            transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active { 
+            opacity: 1; 
+            transform: translateY(0) scale(1); 
+        }
+        .delay-1 { transition-delay: 0.15s; }
+        .delay-2 { transition-delay: 0.3s; }
+        .delay-3 { transition-delay: 0.45s; }
+
+        /* Parallax Elements */
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
         }
 
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
+        .parallax-element {
+            transition: transform 0.1s ease-out;
+            will-change: transform;
         }
-
-        .delay-1 { transition-delay: 0.1s; }
-        .delay-2 { transition-delay: 0.2s; }
-        .delay-3 { transition-delay: 0.3s; }
 
         /* =========================================
-           3. NAVIGATION & ANIMATED LOGO
+           4. NAVIGATION & LOGIN DROPDOWN
            ========================================= */
         header {
             position: fixed;
-            top: 0;
-            width: 100%;
-            background-color: rgba(255, 255, 255, 0.98);
-            backdrop-filter: blur(10px);
+            top: 0; width: 100%;
             z-index: 1000;
-            border-bottom: 1px solid #f0f0f0;
+            padding: 30px 0;
+            transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+            background: transparent;
+        }
+
+        header.scrolled {
+            background-color: rgba(5, 10, 15, 0.95);
+            backdrop-filter: blur(12px);
             padding: 15px 0;
-            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
         }
 
         .nav-wrapper {
@@ -123,1158 +149,1173 @@
             align-items: center;
         }
 
-        .wom-logo-container {
-            display: inline-flex;
-            flex-direction: column;
+        .nav-left, .nav-right {
+            display: flex;
             align-items: center;
-            justify-content: center;
-            font-family: 'Montserrat', sans-serif;
-            cursor: pointer;
-            position: relative;
-        }
-
-        .wom-main-title {
-            font-weight: 700;
-            font-size: 22px;
-            letter-spacing: 4px;
-            color: var(--text-dark);
-            transition: color 0.4s ease;
-        }
-
-        .wom-sub-title {
-            font-weight: 400;
-            font-size: 10px;
-            letter-spacing: 6px;
-            color: var(--anchor);
-            margin-top: 4px;
-            margin-right: -6px;
-            text-transform: uppercase;
-            transition: all 0.4s ease;
-        }
-
-        .wom-logo-container::after {
-            content: '';
-            position: absolute;
-            bottom: -8px;
-            width: 0;
-            height: 2px;
-            background-color: var(--action);
-            transition: width 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        }
-
-        .wom-logo-container:hover .wom-sub-title {
-            color: var(--action);
-            transform: translateY(2px);
-        }
-
-        .wom-logo-container:hover::after {
-            width: 50px;
+            gap: 30px;
         }
 
         .nav-links {
             display: flex;
-            gap: 35px;
+            gap: 30px;
             font-family: 'Montserrat', sans-serif;
-            font-weight: 600;
-            font-size: 13px;
+            font-weight: 500;
+            font-size: 11px;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 2px;
+            color: var(--text-inverse);
         }
 
         .nav-links a {
             position: relative;
-            padding-bottom: 5px;
+            transition: color 0.3s ease;
         }
 
-        .nav-links a::after {
-            content: '';
+        .nav-links a:hover { color: var(--van-gold); }
+        
+        .login-dropdown-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        .login-link {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-inverse);
+            transition: color 0.3s ease;
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .login-link:hover { color: var(--van-gold); }
+
+        .login-dropdown {
+            visibility: hidden;
+            opacity: 0;
             position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: 0;
-            left: 0;
-            background-color: var(--vibe);
-            transition: width 0.3s ease;
+            top: 100%;
+            right: 0;
+            background: #ffffff;
+            min-width: 180px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            border-radius: 8px;
+            margin-top: 15px;
+            z-index: 1000;
+            transform: translateY(-10px);
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            border: 1px solid #E2E8F0;
+            overflow: hidden;
         }
 
-        .nav-links a:hover::after {
-            width: 100%;
+        .login-dropdown.show {
+            visibility: visible;
+            opacity: 1;
+            transform: translateY(0);
         }
+
+        .login-dropdown a {
+            color: var(--text-main);
+            padding: 14px 22px;
+            display: block;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .login-dropdown a:hover {
+            background-color: #F8FAFC;
+            color: var(--van-gold);
+        }
+        
+        .login-dropdown a:first-child { border-bottom: 1px solid #F1F5F9; }
 
         /* =========================================
-           4. HERO SECTION WITH IMPROVED FORM
+           5. HERO SECTION & INTEGRATED BOOKING BAR
            ========================================= */
         .hero {
-            min-height: 100vh;
-            background: linear-gradient(rgba(26, 37, 48, 0.4), rgba(26, 37, 48, 0.6)), url('https://images.unsplash.com/photo-1505881502353-a1986add3762?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            height: 100vh;
+            background-image: linear-gradient(rgba(10, 25, 41, 0.5), rgba(20, 48, 38, 0.8)), url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1920&q=80');
             display: flex;
-            align-items: center;
-            padding-top: 80px;
-        }
-
-        .hero-grid {
-            display: grid;
-            grid-template-columns: 1fr 420px;
-            gap: 60px;
-            align-items: center;
-            width: 100%;
-        }
-
-        .hero-text h1 {
-            color: #ffffff;
-            font-size: 4rem;
-            line-height: 1.1;
-            margin-bottom: 20px;
-            text-shadow: 0 4px 15px rgba(0,0,0,0.3);
-        }
-
-        .hero-text p {
-            color: #f0f0f0;
-            font-size: 1.3rem;
-            font-weight: 400;
-            margin-bottom: 40px;
-            max-width: 500px;
-            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
-        }
-
-        /* Restructured Airbnb-Style Hero Form */
-        .hero-form {
-            background: #ffffff;
-            padding: 35px;
-            border-radius: 16px;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
-        }
-
-        .hero-form h3 {
-            color: var(--text-dark);
-            margin-bottom: 5px;
-            font-size: 1.6rem;
-        }
-
-        .hero-form p {
-            color: var(--anchor);
-            font-size: 0.9rem;
-            margin-bottom: 25px;
-        }
-
-        .booking-input-group {
-            border: 1px solid #c8c8c8;
-            border-radius: 10px;
-            overflow: hidden;
-            margin-bottom: 20px;
-            background: #fff;
-        }
-
-        .booking-row {
-            display: flex;
-            border-bottom: 1px solid #c8c8c8;
-        }
-
-        .booking-row:last-child {
-            border-bottom: none;
-        }
-
-        .booking-field {
-            flex: 1;
-            padding: 10px 15px;
+            flex-direction: column;
             position: relative;
+            overflow: hidden;
+            justify-content: center;
+            align-items: center;
         }
 
-        .booking-field.border-right {
-            border-right: 1px solid #c8c8c8;
+        .hero-title {
+            color: var(--contrast-light);
+            font-size: 7vw;
+            font-weight: 900;
+            letter-spacing: -0.01em;
+            line-height: 1.1;
+            text-align: center;
+            text-shadow: 0 10px 40px rgba(0,0,0,0.6);
+            width: 100%;
+            padding: 0 20px;
+            margin-bottom: 10px;
         }
 
-        .booking-field label {
+        .elite-text {
             display: block;
+            font-size: 3.5vw;
+            font-weight: 300;
+            letter-spacing: 0.25em;
+            color: var(--van-gold);
+            text-transform: uppercase;
+            margin-top: 5px;
+        }
+        
+        .hero-subtext {
+            color: var(--contrast-light);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            margin-bottom: 80px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+            text-align: center;
+            opacity: 0.9;
+        }
+
+        .hero-booking-container {
+            position: absolute;
+            bottom: 60px;
+            left: 0;
+            width: 100%;
+            padding: 0 40px;
+            z-index: 10;
+        }
+
+        .hero-booking-bar {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 10px 10px 10px 20px;
+            border-radius: 100px;
+            display: flex;
+            align-items: center;
+            max-width: 1100px;
+            margin: 0 auto;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+            transition: background 0.4s ease;
+        }
+        
+        .hero-booking-bar:hover { background: rgba(255, 255, 255, 0.15); }
+
+        .booking-field-trigger {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+            padding: 12px 25px;
+            border-right: 1px solid rgba(255,255,255,0.15);
+            cursor: pointer;
+            border-radius: 50px;
+            transition: background 0.3s ease;
+        }
+
+        .booking-field-trigger:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .booking-field-trigger:last-of-type {
+            border-right: none;
+            margin-right: 10px;
+        }
+
+        .booking-field-trigger label {
             font-family: 'Montserrat', sans-serif;
             font-weight: 700;
             font-size: 10px;
             text-transform: uppercase;
-            color: var(--text-dark);
-            margin-bottom: 2px;
-        }
-
-        .booking-field input, 
-        .booking-field select {
-            width: 100%;
-            border: none;
-            outline: none;
-            font-family: 'Open Sans', sans-serif;
-            font-size: 14px;
-            color: var(--anchor);
-            background: transparent;
+            color: var(--van-gold);
+            margin-bottom: 4px;
+            letter-spacing: 1.5px;
             cursor: pointer;
-        }
-
-        /* =========================================
-           5. REVAMPED VALUE PROP (SPLIT LAYOUT)
-           ========================================= */
-        .value-prop {
-            padding: 120px 0;
-            background-color: var(--canvas);
-            position: relative;
-        }
-
-        .about-split {
-            display: grid;
-            grid-template-columns: 1fr 1.3fr;
-            gap: 70px;
-            align-items: center;
-        }
-
-        .about-text {
-            position: sticky;
-            top: 120px;
-        }
-
-        .about-text h2 {
-            font-size: 3.2rem;
-            line-height: 1.1;
-            margin-bottom: 25px;
-        }
-
-        .about-text p {
-            font-size: 1.15rem;
-            color: var(--anchor);
-            margin-bottom: 35px;
-            line-height: 1.8;
-        }
-
-        .about-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 30px;
-        }
-
-        .about-card {
-            background: #fff;
-            padding: 35px 30px;
-            border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
-            border: 1px solid #f5f5f5;
-            transition: all 0.4s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .about-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
-            border-color: var(--vibe);
-        }
-
-        .about-card-icon {
-            font-size: 28px;
-            margin-bottom: 25px;
-            background: var(--vibe-light);
-            width: 65px;
-            height: 65px;
             display: flex;
             align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            transition: all 0.4s ease;
+            gap: 6px;
         }
 
-        .about-card:hover .about-card-icon {
-            background: var(--action);
-            color: white;
-        }
+        .booking-field-trigger label svg { width: 12px; height: 12px; fill: currentColor; }
 
-        .about-card h3 {
-            font-size: 1.3rem;
-            margin-bottom: 12px;
-        }
-
-        .about-card p {
-            font-size: 0.95rem;
-            color: var(--anchor);
-            line-height: 1.6;
-        }
-
-        @media (max-width: 992px) {
-            .about-split {
-                grid-template-columns: 1fr;
-            }
-            .about-text {
-                position: static;
-                text-align: center;
-                margin-bottom: 40px;
-            }
-        }
-
-        /* =========================================
-           6. FOUNDER'S QUOTE SECTION (ANNA WHITE)
-           ========================================= */
-        .founder-quote {
-            padding: 100px 0;
-            background-color: var(--vibe-light);
-            border-top: 1px solid #e2e8e0;
-        }
-
-        .founder-wrapper {
-            max-width: 900px;
-            margin: 0 auto;
-            background: #fff;
-            border-radius: 20px;
-            padding: 50px;
-            display: flex;
-            align-items: center;
-            gap: 40px;
-            box-shadow: 0 15px 40px rgba(0,0,0,0.05);
-            position: relative;
-        }
-
-        .quote-mark {
-            position: absolute;
-            top: 20px;
-            left: 30px;
-            font-size: 100px;
-            font-family: 'Georgia', serif;
-            color: var(--vibe-light);
-            line-height: 1;
-            z-index: 0;
-        }
-
-        .founder-img {
-            width: 180px;
-            height: 180px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 4px solid var(--action);
-            flex-shrink: 0;
-            position: relative;
-            z-index: 1;
-        }
-
-        .founder-text {
-            position: relative;
-            z-index: 1;
-        }
-
-        .founder-text p {
-            font-size: 1.15rem;
-            font-style: italic;
-            color: var(--text-dark);
-            margin-bottom: 20px;
-            line-height: 1.8;
-        }
-
-        .founder-text h4 {
-            font-size: 1.2rem;
-            margin-bottom: 2px;
-            color: var(--action);
-        }
-
-        .founder-text span {
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--anchor);
-            font-weight: 600;
-        }
-
-        @media (max-width: 768px) {
-            .founder-wrapper {
-                flex-direction: column;
-                text-align: center;
-                padding: 40px 20px;
-            }
-            .quote-mark {
-                left: 50%;
-                transform: translateX(-50%);
-            }
-        }
-
-        /* =========================================
-           7. DETAILED PROPERTIES GRID
-           ========================================= */
-        .properties {
-            padding: 100px 0;
-            background-color: var(--canvas);
-            border-top: 1px solid #f0f0f0;
-        }
-
-        .section-header {
-            text-align: center;
-            max-width: 700px;
-            margin: 0 auto 60px;
-        }
-
-        .section-header h2 {
-            font-size: 2.8rem;
-            margin-bottom: 15px;
-        }
-
-        .section-header p {
-            font-size: 1.1rem;
-            color: var(--anchor);
-        }
-
-        .property-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 40px;
-        }
-
-        .property-card {
-            background: #fff;
-            border-radius: 16px;
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
-            border: 1px solid #f5f5f5;
-            transition: transform 0.4s ease, box-shadow 0.4s ease;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .property-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-        }
-
-        .prop-img-wrapper {
-            position: relative;
-            overflow: hidden;
-        }
-
-        .prop-img {
-            width: 100%;
-            height: 280px;
-            object-fit: cover;
-            transition: transform 0.6s ease;
-        }
-
-        .property-card:hover .prop-img {
-            transform: scale(1.05);
-        }
-
-        .guest-badge {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            background: rgba(255, 255, 255, 0.95);
-            padding: 6px 12px;
-            border-radius: 30px;
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 700;
-            font-size: 12px;
-            color: var(--text-dark);
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-        }
-
-        .prop-content {
-            padding: 30px;
-            flex-grow: 1;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .prop-meta {
-            display: flex;
-            justify-content: space-between;
-            font-size: 13px;
-            color: var(--anchor);
-            margin-bottom: 12px;
-            font-weight: 600;
-        }
-
-        .prop-title {
-            font-size: 1.6rem;
-            margin-bottom: 6px;
-        }
-
-        .prop-tagline {
-            font-style: italic;
-            color: var(--vibe);
-            margin-bottom: 20px;
-            font-size: 14px;
-        }
-
-        .amenity-pills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 20px;
-        }
-
-        .pill {
-            background: var(--vibe-light);
-            color: var(--text-dark);
-            font-size: 11px;
-            font-weight: 600;
-            padding: 5px 12px;
-            border-radius: 20px;
-            text-transform: uppercase;
-        }
-
-        .prop-desc {
-            font-size: 14px;
-            margin-bottom: 30px;
-            color: var(--anchor);
-            flex-grow: 1;
-        }
-
-        .prop-footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-top: 1px solid #eee;
-            padding-top: 20px;
-            margin-top: auto;
-        }
-
-        .price {
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 700;
-            color: var(--text-dark);
-            font-size: 1.2rem;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .price span {
-            font-size: 11px;
-            color: var(--anchor);
-            font-weight: 400;
-        }
-
-        /* =========================================
-           8. MASONRY REVIEWS
-           ========================================= */
-        .reviews {
-            padding: 100px 0;
-            background-color: var(--vibe-light);
-        }
-
-        .review-grid {
-            display: column;
-            columns: 2;
-            column-gap: 30px;
-        }
-
-        .review-card {
-            background: #fff;
-            padding: 35px;
-            border-radius: 16px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.03);
-            border: 1px solid #f5f5f5;
-            margin-bottom: 30px;
-            break-inside: avoid;
-            transition: transform 0.3s ease;
-        }
-
-        .review-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 30px rgba(0,0,0,0.06);
-        }
-
-        .stars {
-            color: var(--action);
-            font-size: 1.2rem;
-            margin-bottom: 15px;
-            letter-spacing: 2px;
-        }
-
-        .review-text {
+        .booking-field-trigger span {
             font-size: 15px;
-            margin-bottom: 25px;
-            font-style: italic;
-            line-height: 1.8;
-            color: var(--anchor);
+            font-weight: 500;
+            color: var(--contrast-light);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
-        .review-text b {
-            color: var(--text-dark);
-            background: linear-gradient(120deg, rgba(217, 154, 91, 0.2) 0%, rgba(217, 154, 91, 0.2) 100%);
-            background-repeat: no-repeat;
-            background-size: 100% 30%;
-            background-position: 0 88%;
-        }
-
-        .reviewer-info {
-            display: flex;
-            align-items: center;
-        }
-
-        .reviewer-avatar {
-            width: 45px;
-            height: 45px;
-            border-radius: 50%;
-            background: var(--vibe);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #fff;
-            font-weight: bold;
-            font-family: 'Montserrat';
-            margin-right: 15px;
-        }
-
-        .reviewer-details p {
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 700;
-            font-size: 14px;
-            color: var(--text-dark);
-            margin: 0;
-        }
-
-        .reviewer-details span {
-            font-size: 12px;
-            color: var(--anchor);
-        }
-
-        /* =========================================
-           9. DETAILED MEGA FOOTER
-           ========================================= */
-        footer {
-            background-color: #121A21;
-            color: #a0aab2;
-            padding: 80px 0 30px;
-            font-size: 14px;
-        }
-
-        .footer-grid {
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr 1.5fr;
-            gap: 50px;
-            margin-bottom: 60px;
-        }
-
-        .footer-col h4 {
-            color: #fff;
-            font-size: 16px;
-            margin-bottom: 25px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
-
-        .footer-logo {
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 700;
-            letter-spacing: 4px;
-            font-size: 24px;
-            color: #fff;
-            margin-bottom: 20px;
-            display: block;
-        }
-
-        .footer-col p {
-            line-height: 1.8;
-            margin-bottom: 20px;
-        }
-
-        .footer-links {
-            list-style: none;
-        }
-
-        .footer-links li {
-            margin-bottom: 12px;
-        }
-
-        .footer-links a {
-            transition: color 0.3s ease;
-            text-decoration: none;
-        }
-
-        .footer-links a:hover {
-            color: var(--action);
-        }
-
-        .contact-info li {
-            display: flex;
-            align-items: flex-start;
-            margin-bottom: 15px;
-            line-height: 1.5;
-        }
-
-        .contact-info span {
+        .search-btn-hero {
+            border-radius: 50px !important;
+            padding: 18px 40px !important;
             margin-left: 10px;
         }
 
-        .contact-link {
-            color: #a0aab2;
+        @media (max-width: 950px) {
+            .hero-title { font-size: 10vw; }
+            .elite-text { font-size: 5vw; }
+            .hero-booking-container { bottom: 30px; padding: 0 20px; }
+            .hero-booking-bar { flex-direction: column; padding: 15px; align-items: stretch; border-radius: 20px; }
+            .booking-field-trigger { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.15); border-radius: 8px; margin-bottom: 5px; }
+            .booking-field-trigger:last-of-type { border-bottom: none; margin-bottom: 15px; }
+            .search-btn-hero { margin-left: 0; border-radius: 12px !important; }
+            .nav-links { display: none; }
+        }
+
+        /* =========================================
+           6. COMPACT & ELEGANT SEARCH MODAL (NO SCROLL)
+           ========================================= */
+        .search-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(10, 25, 41, 0.4); 
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .search-overlay.active { display: flex; opacity: 1; }
+
+        .modal-card {
+            background: var(--contrast-light);
+            width: 100%;
+            max-width: 550px; 
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+            position: relative;
+            transform: translateY(30px) scale(0.95);
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        
+        .search-overlay.active .modal-card { transform: translateY(0) scale(1); }
+
+        .modal-close-btn {
+            position: absolute;
+            top: 15px; right: 15px;
+            background: #F1F5F9; border: none;
+            width: 34px; height: 34px; border-radius: 50%;
+            font-size: 20px; cursor: pointer; color: var(--text-muted);
+            transition: all 0.3s ease;
+            display: flex; align-items: center; justify-content: center;
+        }
+        
+        .modal-close-btn:hover { 
+            background: #E2E8F0; 
+            color: var(--text-main); 
+            transform: rotate(90deg);
+        }
+
+        .modal-card h3 { font-size: 1.6rem; margin-bottom: 15px; color: var(--van-blue); letter-spacing: -0.5px; }
+        
+        .modal-form-row { margin-bottom: 12px; position: relative; }
+        .modal-form-row label {
+            display: block; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 10px;
+            text-transform: uppercase; color: var(--van-blue); margin-bottom: 6px; letter-spacing: 1px;
+        }
+        
+        .modal-control {
+            width: 100%; padding: 12px 15px; border: 2px solid #E2E8F0; border-radius: 8px;
+            font-size: 14px; font-family: 'Inter', sans-serif; outline: none; color: var(--text-main);
+            transition: all 0.3s ease;
+            background: #fff;
+            cursor: pointer;
+        }
+        .modal-control:focus, .modal-control:hover { 
+            border-color: var(--van-gold); 
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.1); 
+        }
+        
+        .modal-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+        .guest-section {
+            border: 2px solid #E2E8F0;
+            border-radius: 8px;
+            padding: 0 15px;
+            background: #fff;
+            margin-top: 5px;
+        }
+
+        .modal-guest-row { 
+            display: flex; justify-content: space-between; align-items: center; 
+            padding: 10px 0; border-bottom: 1px solid #F1F5F9; 
+        }
+        .modal-guest-row:last-of-type { border-bottom: none; }
+        
+        .guest-info strong { display: block; font-family: 'Montserrat', sans-serif; font-size: 13px; color: var(--text-main); }
+        .guest-info span { font-size: 11px; color: var(--text-muted); margin-top: 2px; display: block;}
+        
+        .guest-controls { display: flex; align-items: center; gap: 10px; }
+        .ctrl-btn {
+            width: 30px; height: 30px; border-radius: 50%; border: 1px solid #CBD5E1; background: transparent;
+            font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+            color: var(--text-muted); transition: all 0.3s ease;
+        }
+        .ctrl-btn:hover:not(:disabled) { 
+            border-color: var(--van-blue); 
+            color: var(--van-blue); 
+            background: #F8FAFC; 
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+        .ctrl-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+        .guest-controls span { font-family: 'Inter', sans-serif; font-size: 14px; width: 16px; text-align: center; font-weight: 600;}
+
+        .pet-notice {
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--van-green);
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 500;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            line-height: 1.4;
+        }
+        .pet-notice::before { content: 'ℹ'; font-weight: bold; color: var(--van-gold); font-size: 14px; }
+
+        .modal-submit-btn {
+            width: 100%; margin-top: 10px; padding: 14px; font-size: 13px; 
+            background: var(--van-blue); border-color: var(--van-blue); color: #fff;
+        }
+
+        /* =========================================
+           7. ABOUT THE FOUNDER
+           ========================================= */
+        .founder-section {
+            padding: 140px 0;
+            background-color: var(--contrast-light);
+            position: relative;
+        }
+
+        .founder-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 100px;
+            align-items: center;
+        }
+
+        .founder-image-wrapper {
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        .founder-img-circle {
+            width: 450px;
+            height: 450px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 12px solid #fff;
+            box-shadow: 0 30px 60px rgba(10, 25, 41, 0.12);
+            position: relative;
+            z-index: 2;
+        }
+
+        .founder-img-circle img { width: 100%; height: 100%; object-fit: cover; }
+
+        .founder-image-wrapper::before {
+            content: ''; position: absolute; top: -20px; left: 20px;
+            width: 450px; height: 450px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--van-gold) 0%, transparent 100%);
+            opacity: 0.2; z-index: 1;
+        }
+
+        .founder-stats {
+            position: absolute; bottom: 20px; right: 0; background: var(--van-blue);
+            color: var(--text-inverse); padding: 30px 40px; border-radius: 12px;
+            display: flex; gap: 40px; box-shadow: 0 20px 40px rgba(0,0,0,0.2); z-index: 3;
+        }
+
+        .stat-item { display: flex; flex-direction: column; align-items: flex-start; }
+        .stat-item span { font-family: 'Montserrat', sans-serif; font-size: 28px; font-weight: 800; color: var(--van-gold); line-height: 1; margin-bottom: 8px; }
+        .stat-item p { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #94A3B8; margin: 0; font-weight: 600;}
+
+        .section-tag { font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700; color: var(--van-gold); text-transform: uppercase; letter-spacing: 3px; margin-bottom: 20px; display: block; }
+        .founder-content h2 { font-size: 3.5rem; color: var(--van-blue); line-height: 1.1; margin-bottom: 35px; letter-spacing: -1px; }
+        .founder-bio { font-size: 1.15rem; color: var(--text-muted); line-height: 1.9; margin-bottom: 25px; }
+        .founder-signature { font-family: 'Montserrat', sans-serif; font-size: 1.4rem; font-weight: 800; color: var(--van-green); margin-top: 45px; }
+        .founder-location { font-size: 13px; color: var(--text-muted); display: block; margin-top: 8px; text-transform: uppercase; letter-spacing: 1px; font-weight: 500; }
+
+        @media (max-width: 1100px) {
+            .founder-grid { grid-template-columns: 1fr; gap: 80px; text-align: center; }
+            .founder-img-circle { width: 350px; height: 350px; margin: 0 auto; }
+            .founder-image-wrapper::before { width: 350px; height: 350px; left: 50%; transform: translateX(-40%); }
+            .founder-stats { position: relative; bottom: auto; right: auto; margin-top: -40px; justify-content: center; flex-wrap: wrap; }
+            .stat-item { align-items: center; }
+        }
+
+        /* =========================================
+           8. PROPERTY COLLECTION (PARALLAX BG)
+           ========================================= */
+        .properties { 
+            padding: 140px 0; 
+            background-image: linear-gradient(rgba(10, 25, 41, 0.85), rgba(5, 10, 15, 0.95)), url('https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=1920&q=80');
+            color: var(--text-inverse);
+        }
+        
+        .properties .section-tag { color: var(--van-gold); text-align: center; }
+        .properties h2 { color: var(--contrast-light); font-size: 3.5rem; margin-bottom: 25px; text-align: center; letter-spacing: -1px; }
+        .properties .section-desc { color: #94A3B8; font-size: 1.15rem; max-width: 700px; margin: 0 auto 70px; text-align: center; line-height: 1.8; }
+
+        .property-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; }
+
+        .property-card { 
+            background: rgba(255, 255, 255, 0.03); border-radius: 16px; overflow: hidden; 
+            border: 1px solid rgba(255,255,255,0.1); transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1); 
+            display: flex; flex-direction: column; 
+            backdrop-filter: blur(10px);
+        }
+
+        .property-card:hover { 
+            transform: translateY(-12px); border-color: rgba(212, 175, 55, 0.5);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.6); background: rgba(255, 255, 255, 0.06);
+        }
+
+        .prop-img-wrapper { position: relative; overflow: hidden; height: 380px; }
+        .prop-img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
+        .property-card:hover .prop-img { transform: scale(1.08); }
+        
+        .guest-badge { 
+            position: absolute; top: 25px; left: 25px; background: rgba(10, 25, 41, 0.85); 
+            backdrop-filter: blur(8px); padding: 10px 20px; border-radius: 6px; 
+            font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 11px; 
+            letter-spacing: 1.5px; text-transform: uppercase; color: var(--contrast-light); 
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .prop-content { padding: 40px; flex-grow: 1; display: flex; flex-direction: column; }
+        .prop-meta { display: flex; justify-content: space-between; font-size: 12px; color: #94A3B8; margin-bottom: 18px; font-family: 'Montserrat', sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; }
+        .prop-meta span:last-child { color: var(--van-gold); }
+
+        .prop-title { font-size: 1.8rem; margin-bottom: 10px; color: var(--contrast-light); }
+        .prop-tagline { color: #CBD5E1; margin-bottom: 30px; font-size: 15px; line-height: 1.6; }
+        
+        .amenity-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 40px; }
+        .pill { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #E2E8F0; font-size: 11px; font-weight: 600; padding: 8px 18px; border-radius: 6px; text-transform: uppercase; letter-spacing: 1px; }
+
+        .prop-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 30px; margin-top: auto; }
+        .price { font-family: 'Montserrat', sans-serif; font-weight: 800; color: var(--van-gold); font-size: 1.6rem; display: flex; flex-direction: column; line-height: 1; }
+        .price span { font-family: 'Inter', sans-serif; font-size: 11px; color: #94A3B8; font-weight: 600; margin-top: 8px; text-transform: uppercase; letter-spacing: 1px; }
+
+        @media (max-width: 900px) { .property-grid { grid-template-columns: 1fr; } }
+
+        /* =========================================
+           9. REVIEWS
+           ========================================= */
+        .reviews { padding: 140px 0; background-color: var(--contrast-light); }
+        .reviews .section-tag { text-align: center; }
+        .reviews h2 { font-size: 3.5rem; text-align: center; margin-bottom: 70px; color: var(--van-blue); letter-spacing: -1px; }
+
+        .review-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; margin-bottom: 60px; }
+        
+        .review-card { 
+            background: #fff; padding: 40px; border-radius: 12px; border: 1px solid #E2E8F0; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03); transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease; 
+            display: flex; flex-direction: column;
+        }
+        
+        .review-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(10, 25, 41, 0.08); border-color: #CBD5E1; }
+        
+        .reviewer-info { display: flex; align-items: center; margin-bottom: 25px; border-bottom: 1px solid #F1F5F9; padding-bottom: 25px; }
+        .reviewer-avatar { width: 55px; height: 55px; border-radius: 50%; background: var(--van-green); display: flex; align-items: center; justify-content: center; color: var(--van-gold); font-weight: 800; font-family: 'Montserrat', sans-serif; margin-right: 20px; font-size: 20px; }
+        .reviewer-details p { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 16px; margin: 0 0 4px 0; color: var(--van-blue); }
+        .reviewer-details span { font-size: 12px; color: var(--text-muted); display: block; font-weight: 500;}
+        
+        .stars { color: var(--van-gold); font-size: 14px; margin-bottom: 15px; letter-spacing: 2px; }
+        .review-text { font-size: 15px; line-height: 1.8; color: var(--text-main); font-style: italic; flex-grow: 1; }
+
+        .see-all-wrapper { text-align: center; margin-top: 20px; }
+
+        /* =========================================
+           10. ULTRA-MINIMALIST REDESIGNED FOOTER
+           ========================================= */
+        footer { 
+            background-color: var(--contrast-dark); 
+            color: #94A3B8; 
+            padding: 100px 0 0 0; 
+            font-size: 14px; 
+            border-top: 1px solid #1E293B;
+        }
+
+        .footer-top-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1.5fr;
+            gap: 60px;
+            margin-bottom: 80px;
+        }
+
+        .footer-brand h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--contrast-light);
+            line-height: 1.1;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .footer-brand h2 span {
+            display: block;
+            color: var(--van-gold);
+            font-size: 1rem;
+            letter-spacing: 4px;
+            margin-top: 5px;
+        }
+
+        .footer-brand p {
+            line-height: 1.8;
+            max-width: 350px;
+            color: #64748B;
+        }
+
+        .footer-nav h4, .footer-contact h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--contrast-light);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+        }
+
+        .footer-nav ul {
+            list-style: none;
+            display: grid;
+            gap: 15px;
+        }
+
+        .footer-nav a {
+            color: #94A3B8;
+            transition: color 0.3s ease;
+            font-weight: 500;
+        }
+
+        .footer-nav a:hover {
+            color: var(--van-gold);
+        }
+
+        .footer-contact .contact-item {
+            margin-bottom: 15px;
+            display: block;
+            color: #94A3B8;
             text-decoration: none;
             transition: color 0.3s ease;
         }
 
-        .contact-link:hover {
-            color: var(--action);
+        .footer-contact .contact-item:hover {
+            color: var(--contrast-light);
         }
 
-        /* Footer Newsletter Form */
-        .newsletter-form {
+        .footer-newsletter {
+            margin-top: 30px;
+        }
+
+        .newsletter-input-group {
             display: flex;
-            margin-top: 15px;
+            align-items: flex-end;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 10px;
+            transition: border-color 0.3s ease;
         }
 
-        .newsletter-form input {
-            flex-grow: 1;
-            padding: 12px 15px;
+        .newsletter-input-group:focus-within {
+            border-color: var(--van-gold);
+        }
+
+        .newsletter-input-group input {
+            background: transparent;
             border: none;
-            border-radius: 6px 0 0 6px;
             outline: none;
-            font-family: 'Open Sans', sans-serif;
+            color: var(--contrast-light);
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            flex-grow: 1;
+            padding-right: 15px;
         }
 
-        .newsletter-form button {
-            background: var(--action);
-            color: #fff;
+        .newsletter-input-group input::placeholder {
+            color: #64748B;
+        }
+
+        .newsletter-input-group button {
+            background: transparent;
             border: none;
-            padding: 0 20px;
-            border-radius: 0 6px 6px 0;
+            color: var(--van-gold);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
             cursor: pointer;
-            font-weight: bold;
-            transition: background 0.3s;
+            transition: color 0.3s ease, transform 0.3s ease;
         }
 
-        .newsletter-form button:hover {
-            background: var(--action-hover);
+        .newsletter-input-group button:hover {
+            color: var(--contrast-light);
+            transform: translateX(3px);
         }
 
         .footer-bottom {
-            border-top: 1px solid rgba(255,255,255,0.1);
-            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding: 30px 0;
             display: flex;
             justify-content: space-between;
             align-items: center;
             font-size: 12px;
+            color: #64748B;
         }
 
-        .social-links a {
-            display: inline-block;
-            margin-left: 15px;
-            color: #fff;
-            font-size: 16px;
-            transition: color 0.3s;
-        }
-
-        .social-links a:hover {
-            color: var(--action);
-        }
-
-        .skyloft-credit {
-            color: var(--action);
+        .skyloft-link {
+            color: var(--van-gold);
             text-decoration: none;
             font-weight: 600;
             transition: color 0.3s ease;
         }
-        
-        .skyloft-credit:hover {
-            color: #fff;
-            text-decoration: underline;
+
+        .skyloft-link:hover {
+            color: var(--contrast-light);
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 25px;
+        }
+
+        .footer-socials a {
+            color: #64748B;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .footer-socials a:hover {
+            color: var(--van-gold);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 900px) {
+            .footer-top-grid { grid-template-columns: 1fr; gap: 50px; }
+            .footer-bottom { flex-direction: column; gap: 20px; text-align: center; }
         }
 
     </style>
 </head>
 <body>
 
-    <!-- NAVIGATION -->
     <header id="mainNav">
         <div class="container nav-wrapper">
-            <div class="wom-logo-container" onclick="scrollToTop()">
-                <h1 class="wom-main-title">WORD OF MOUTH</h1>
-                <span class="wom-sub-title">Beach Rental</span>
+            <div class="nav-left">
+                <nav class="nav-links">
+                    <a href="#about">About Host</a>
+                    <a href="#rentals">Rental Portfolio</a>
+                    <a href="#reviews">Guest Stories</a>
+                </nav>
             </div>
-            <nav class="nav-links">
-                <a href="#about">The Vibe</a>
-                <a href="#huts">Our Huts</a>
-                <a href="#reviews">Reputation</a>
-            </nav>
-            <button class="btn btn-outline" onclick="fakeAction('Opening Airbnb Superhost Profile...')">View Host Profile</button>
+            
+            <div style="font-family: 'Montserrat', sans-serif; font-weight: 800; color: #fff; letter-spacing: 2px; font-size: 12px; display: none;" id="mobileLogo">VANGUARD ELITE PROPERTIES</div>
+
+            <div class="nav-right">
+                <div class="login-dropdown-container">
+                    <button class="login-link" onclick="toggleLoginDropdown(event)">
+                        LOGIN 
+                        <svg width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="login-dropdown" id="loginDropdown">
+                        <a href="#" onclick="fakeAction('Opening Sign In form...')">Sign In</a>
+                        <a href="#" onclick="fakeAction('Opening Sign Up form...')">Sign Up</a>
+                    </div>
+                </div>
+                
+                <button class="btn btn-outline" style="padding: 12px 28px; font-size: 11px;" onclick="fakeAction('Opening Airbnb Superhost Profile...')">Host Profile</button>
+            </div>
         </div>
     </header>
 
-    <!-- HERO WITH RESTRUCTURED AIRBNB-STYLE FORM -->
-    <section class="hero">
-        <div class="container hero-grid">
-            <div class="hero-text reveal">
-                <h1>Your Next Favorite Story Starts Here.</h1>
-                <p>Boutique, handpicked beach rentals tucked away on the beautiful, historic Georgia coast. Skip the hotels and step straight onto the sand.</p>
-                <div style="display: flex; gap: 15px;">
-                    <button class="btn" onclick="document.getElementById('huts').scrollIntoView({behavior: 'smooth'})">Explore Properties</button>
+    <section class="hero parallax-bg">
+        <h1 class="hero-title reveal">VANGUARD<span class="elite-text">ELITE PROPERTIES</span></h1>
+        <div class="hero-subtext reveal delay-1">Premium Coastal Rentals</div>
+        
+        <div class="hero-booking-container reveal delay-2 parallax-element" data-speed="0.2">
+            <div class="hero-booking-bar">
+                <div class="booking-field-trigger" onclick="openSearchModal('dest')">
+                    <label>
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        Destination
+                    </label>
+                    <span id="display-dest">Select Location...</span>
                 </div>
+                <div class="booking-field-trigger" onclick="openSearchModal('in')">
+                    <label>
+                        <svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>
+                        Check-In
+                    </label>
+                    <span id="display-in">Add Date</span>
+                </div>
+                <div class="booking-field-trigger" onclick="openSearchModal('out')">
+                    <label>
+                        <svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>
+                        Check-Out
+                    </label>
+                    <span id="display-out">Add Date</span>
+                </div>
+                <div class="booking-field-trigger" onclick="openSearchModal('guests')">
+                    <label>
+                        <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                        Guests
+                    </label>
+                    <span id="display-guests">1 guest</span>
+                </div>
+                <button type="button" class="btn search-btn-hero" onclick="openSearchModal()">Search</button>
             </div>
+        </div>
+    </section>
+
+    <div class="search-overlay" id="searchModal" onclick="closeSearchModal()">
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <button class="modal-close-btn" onclick="closeSearchModal()">×</button>
+            <h3>Book Your Getaway</h3>
             
-            <div class="hero-form reveal delay-2">
-                <h3>Book Your Escape</h3>
-                <p>Check direct availability for our boutique rentals.</p>
+            <form onsubmit="fakeSubmit(event, 'Checking real-time rental availability...')">
+                <div class="modal-form-row">
+                    <label>Destination</label>
+                    <select class="modal-control" id="modal-dest" onchange="syncDisplayData()">
+                        <option value="" disabled selected>Choose your escape...</option>
+                        <option value="Tybee Island, GA">Tybee Island, GA</option>
+                        <option value="St. Simons Island, GA">St. Simons Island, GA</option>
+                        <option value="Santa Rosa, FL">Santa Rosa, FL</option>
+                        <option value="Savannah, GA">Savannah, GA</option>
+                    </select>
+                </div>
                 
-                <form onsubmit="fakeSubmit(event, 'Checking live Airbnb availability for your dates...')">
-                    <div class="booking-input-group">
-                        <!-- Row 1: Location -->
-                        <div class="booking-row">
-                            <div class="booking-field">
-                                <label>Where To?</label>
-                                <select required>
-                                    <option value="" disabled selected>Select a Georgia Island</option>
-                                    <option>Tybee Island (Sea Oat Hideaway)</option>
-                                    <option>St. Simons (Driftwood Cottage)</option>
-                                    <option>Jekyll Island (Tidal Crest)</option>
-                                    <option>I'm flexible!</option>
-                                </select>
-                            </div>
-                        </div>
-                        
-                        <!-- Row 2: Dates Split -->
-                        <div class="booking-row">
-                            <div class="booking-field border-right">
-                                <label>Check-In</label>
-                                <input type="date" required>
-                            </div>
-                            <div class="booking-field">
-                                <label>Check-Out</label>
-                                <input type="date" required>
+                <div class="modal-form-row modal-grid-2">
+                    <div>
+                        <label>Check-In</label>
+                        <input type="date" class="modal-control" id="modal-in" onchange="syncDisplayData()" required>
+                    </div>
+                    <div>
+                        <label>Check-Out</label>
+                        <input type="date" class="modal-control" id="modal-out" onchange="syncDisplayData()" required>
+                    </div>
+                </div>
+
+                <div class="modal-form-row">
+                    <label>Guests & Pets</label>
+                    
+                    <div class="guest-section">
+                        <div class="modal-guest-row">
+                            <div class="guest-info"><strong>Adults</strong><span>Age 13+</span></div>
+                            <div class="guest-controls">
+                                <button type="button" class="ctrl-btn" id="modal-adult-sub" onclick="updateModalGuest('adults', -1)" disabled>−</button>
+                                <span id="modal-count-adults">1</span>
+                                <button type="button" class="ctrl-btn" onclick="updateModalGuest('adults', 1)">+</button>
                             </div>
                         </div>
 
-                        <!-- Row 3: Guests -->
-                        <div class="booking-row">
-                            <div class="booking-field">
-                                <label>Guests</label>
-                                <select required>
-                                    <option>1 Guest</option>
-                                    <option selected>2 Guests</option>
-                                    <option>3 Guests</option>
-                                    <option>4+ Guests</option>
-                                </select>
+                        <div class="modal-guest-row">
+                            <div class="guest-info"><strong>Children</strong><span>Ages 2–12</span></div>
+                            <div class="guest-controls">
+                                <button type="button" class="ctrl-btn" id="modal-child-sub" onclick="updateModalGuest('children', -1)" disabled>−</button>
+                                <span id="modal-count-children">0</span>
+                                <button type="button" class="ctrl-btn" onclick="updateModalGuest('children', 1)">+</button>
+                            </div>
+                        </div>
+
+                        <div class="modal-guest-row">
+                            <div class="guest-info"><strong>Infants</strong><span>Under 2</span></div>
+                            <div class="guest-controls">
+                                <button type="button" class="ctrl-btn" id="modal-infant-sub" onclick="updateModalGuest('infants', -1)" disabled>−</button>
+                                <span id="modal-count-infants">0</span>
+                                <button type="button" class="ctrl-btn" onclick="updateModalGuest('infants', 1)">+</button>
+                            </div>
+                        </div>
+
+                        <div class="modal-guest-row">
+                            <div class="guest-info"><strong>Pets</strong><span>Service animals welcome</span></div>
+                            <div class="guest-controls">
+                                <button type="button" class="ctrl-btn" id="modal-pet-sub" onclick="updateModalGuest('pets', -1)" disabled>−</button>
+                                <span id="modal-count-pets">0</span>
+                                <button type="button" class="ctrl-btn" onclick="updateModalGuest('pets', 1)">+</button>
                             </div>
                         </div>
                     </div>
+                    
+                    <div class="pet-notice">If you're bringing more than 2 pets, please let your host know.</div>
+                </div>
 
-                    <button type="submit" class="btn" style="width: 100%; padding: 16px; font-size: 16px;">Search Availability</button>
-                </form>
+                <button type="submit" class="btn modal-submit-btn">Search Availability</button>
+            </form>
+        </div>
+    </div>
+
+    <section id="about" class="founder-section">
+        <div class="container founder-grid">
+            <div class="founder-image-wrapper reveal parallax-element" data-speed="0.1">
+                <div class="founder-img-circle">
+                    <img src="https://lh3.googleusercontent.com/a-/ALV-UjVP_xv0T_BQ3aY5x7M5gbwN86yIajYzl9EMfajV72K5_fn9SrT9SA=s265-p-k-rw-no" alt="Anna White - Superhost">
+                </div>
+                <div class="founder-stats parallax-element" data-speed="-0.15">
+                    <div class="stat-item">
+                        <span>12</span>
+                        <p>Years Hosting</p>
+                    </div>
+                    <div class="stat-item">
+                        <span>4.87</span>
+                        <p>Star Rating</p>
+                    </div>
+                    <div class="stat-item">
+                        <span>127</span>
+                        <p>Reviews</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="founder-content reveal delay-1">
+                <span class="section-tag">Meet Your Host</span>
+                <h2>The Heart Behind the Homes.</h2>
+                <p class="founder-bio">
+                    "I grew up in Southern California during the 80s. I moved to the south 17 years ago and I went from a Valley Girl to a Georgia Peach!! I love the southern tradition but miss the California weather and beaches."
+                </p>
+                <p class="founder-bio">
+                    "I try to get to my Florida home in Santa Rosa as much as possible. Unfortunately, I work so much I can't enjoy it like I really want to. This is why I decided to share my home with others who just need some time away. I love to make people happy. Santa Rosa is a happy place. You will love the peace, the beauty, and the friendly people."
+                </p>
+                <div class="founder-signature">Anna White</div>
+                <span class="founder-location">Lives in Dacula, Georgia</span>
             </div>
         </div>
     </section>
 
-    <!-- REVAMPED VALUE PROPOSITION (SPLIT LAYOUT) -->
-    <section id="about" class="value-prop">
-        <div class="container about-split">
-            <!-- Left Side: Sticky Narrative -->
-            <div class="about-text reveal">
-                <h2>The "Word of Mouth" Difference</h2>
-                <p>We don't just hand you a keycode; we curate an entire coastal experience. By keeping our portfolio exclusively tailored to boutique beachfront locations, we ensure every stay meets our rigorous Superhost standards.</p>
-                <p>From the moment you step onto the sand, you'll understand why our guests skip the hotels year after year.</p>
-                <button class="btn btn-outline" style="margin-top: 10px;" onclick="document.getElementById('reviews').scrollIntoView({behavior: 'smooth'})">Read Guest Stories</button>
-            </div>
-
-            <!-- Right Side: 2x2 Feature Grid -->
-            <div class="about-grid">
-                <div class="about-card reveal delay-1">
-                    <div class="about-card-icon">📍</div>
-                    <h3>Handpicked Locations</h3>
-                    <p>We only host properties that offer true escapism. Expect direct beach access, historic charm, and quiet, secluded neighborhoods.</p>
-                </div>
-                <div class="about-card reveal delay-2">
-                    <div class="about-card-icon">✨</div>
-                    <h3>Hotel-Grade Cleanliness</h3>
-                    <p>Immaculate professional cleaning between every stay. Rest easy with organic cotton linens, fresh towels, and premium bath amenities.</p>
-                </div>
-                <div class="about-card reveal delay-1">
-                    <div class="about-card-icon">📱</div>
-                    <h3>24/7 Concierge Text</h3>
-                    <p>Skip the front desk. From securing local dining reservations to instant troubleshooting, our local team is just a text message away.</p>
-                </div>
-                <div class="about-card reveal delay-2">
-                    <div class="about-card-icon">🏖️</div>
-                    <h3>The Local Touch</h3>
-                    <p>Enjoy complimentary beach gear, bikes at selected properties, curated dining guides, and surprise welcome gifts waiting on the counter.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ANNA WHITE FOUNDER'S QUOTE -->
-    <section class="founder-quote">
+    <section id="rentals" class="properties parallax-bg">
         <div class="container">
-            <div class="founder-wrapper reveal">
-                <div class="quote-mark">"</div>
-                <img src="https://i.ytimg.com/vi/upygGR0mt1M/sddefault.jpg" alt="Anna White, Founder" class="founder-img">
-                <div class="founder-text">
-                    <p>I started Word of Mouth Beach Rental with a simple, unyielding belief: true hospitality isn't about just giving you a keycode; it's about handing you an unforgettable experience. My family has loved these beautiful Georgia shores for generations, and my goal as your host is to make you feel right at home the exact moment you step onto the sand.</p>
-                    <h4>Anna White</h4>
-                    <span>Founder & Lead Superhost</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- DETAILED PROPERTIES -->
-    <section id="huts" class="properties">
-        <div class="container">
-            <div class="section-header reveal">
-                <h2>Our Georgia Coast Escapes</h2>
-                <p>View live availability, detailed amenities, and instantly secure your dates via our verified Airbnb integration.</p>
-            </div>
+            <span class="section-tag reveal">Curated Portfolio</span>
+            <h2 class="reveal delay-1">Our Elite Rental Collection</h2>
+            <p class="section-desc reveal delay-2">We manage an exclusive collection of 4 premium coastal properties. Skip the hotel and experience authentic architecture, absolute privacy, and professional hosting.</p>
+            
             <div class="property-grid">
-                
-                <!-- Property 1 -->
                 <div class="property-card reveal delay-1">
                     <div class="prop-img-wrapper">
                         <div class="guest-badge">Up to 4 Guests</div>
-                        <img src="https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=800&q=80" alt="The Sea Oat Hideaway" class="prop-img">
+                        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=80" alt="The Sea Oat Hideaway" class="prop-img">
                     </div>
                     <div class="prop-content">
-                        <div class="prop-meta">
-                            <span>📍 Tybee Island, GA</span>
-                            <span style="color: var(--action);">★ 4.95 (74 Reviews)</span>
-                        </div>
+                        <div class="prop-meta"><span>TYBEE ISLAND, GA</span><span>★ 4.95</span></div>
                         <h3 class="prop-title">The Sea Oat Hideaway</h3>
-                        <p class="prop-tagline">Where the marsh meets the Atlantic.</p>
-                        
+                        <p class="prop-tagline">Where modern architecture meets the Atlantic.</p>
                         <div class="amenity-pills">
-                            <span class="pill">2 Bed / 2 Bath</span>
-                            <span class="pill">Ocean View</span>
-                            <span class="pill">Fire Pit</span>
+                            <span class="pill">2 Bed / 2 Bath</span><span class="pill">Ocean View</span><span class="pill">Fire Pit</span>
                         </div>
-
-                        <p class="prop-desc">A minimalist dream tucked behind pristine dunes. Features an expansive screened porch, private boardwalk access, and a fully stocked chef's kitchen perfect for slow mornings.</p>
-                        
                         <div class="prop-footer">
                             <div class="price">$249 <span>per night</span></div>
-                            <button class="btn" onclick="fakeAction('Redirecting safely to Airbnb to complete checkout for Sea Oat Hideaway...')">Book on Airbnb</button>
+                            <button class="btn" style="padding: 12px 28px; font-size: 11px;" onclick="fakeAction('Redirecting to secure rental checkout...')">Reserve Dates</button>
                         </div>
                     </div>
                 </div>
 
-                <!-- Property 2 -->
                 <div class="property-card reveal delay-2">
                     <div class="prop-img-wrapper">
                         <div class="guest-badge">Perfect for 2</div>
-                        <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=800&q=80" alt="The Driftwood Cottage" class="prop-img">
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1000&q=80" alt="The Driftwood Villa" class="prop-img">
                     </div>
                     <div class="prop-content">
-                        <div class="prop-meta">
-                            <span>📍 St. Simons Island, GA</span>
-                            <span style="color: var(--action);">★ 4.98 (112 Reviews)</span>
-                        </div>
-                        <h3 class="prop-title">The Driftwood Cottage</h3>
-                        <p class="prop-tagline">Historic charm with an ocean breeze.</p>
-                        
+                        <div class="prop-meta"><span>ST. SIMONS ISLAND, GA</span><span>★ 4.98</span></div>
+                        <h3 class="prop-title">The Driftwood Villa</h3>
+                        <p class="prop-tagline">Sleek lines under ancient live oaks.</p>
                         <div class="amenity-pills">
-                            <span class="pill">1 Bed / 1 Bath</span>
-                            <span class="pill">Pet Friendly</span>
-                            <span class="pill">Bikes Included</span>
+                            <span class="pill">1 Bed / 1 Bath</span><span class="pill">Pet Friendly</span><span class="pill">Bicycles</span>
                         </div>
-
-                        <p class="prop-desc">Shaded by centuries-old live oaks draped in Spanish moss, this romantic honeymoon-style escape offers an outdoor rainfall shower and complimentary cruiser bikes to explore East Beach.</p>
-                        
                         <div class="prop-footer">
                             <div class="price">$189 <span>per night</span></div>
-                            <button class="btn" onclick="fakeAction('Redirecting safely to Airbnb to complete checkout for Driftwood Cottage...')">Book on Airbnb</button>
+                            <button class="btn" style="padding: 12px 28px; font-size: 11px;" onclick="fakeAction('Redirecting to secure rental checkout...')">Reserve Dates</button>
                         </div>
                     </div>
                 </div>
 
-                <!-- Property 3 -->
-                <div class="property-card reveal delay-3">
+                <div class="property-card reveal delay-1">
                     <div class="prop-img-wrapper">
                         <div class="guest-badge">Up to 8 Guests</div>
-                        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80" alt="The Tidal Crest" class="prop-img">
+                        <img src="https://images.unsplash.com/photo-1613490908578-f1f3b392231c?auto=format&fit=crop&w=1000&q=80" alt="Santa Rosa Estate" class="prop-img">
                     </div>
                     <div class="prop-content">
-                        <div class="prop-meta">
-                            <span>📍 Jekyll Island, GA</span>
-                            <span style="color: var(--action);">★ 4.91 (53 Reviews)</span>
-                        </div>
-                        <h3 class="prop-title">The Tidal Crest</h3>
-                        <p class="prop-tagline">Boutique luxury on the shoreline.</p>
-                        
+                        <div class="prop-meta"><span>SANTA ROSA, FL</span><span>★ 4.91</span></div>
+                        <h3 class="prop-title">Santa Rosa Estate</h3>
+                        <p class="prop-tagline">Anna's personal peaceful getaway.</p>
                         <div class="amenity-pills">
-                            <span class="pill">3 Bed / 2.5 Bath</span>
-                            <span class="pill">Private Pool</span>
-                            <span class="pill">Golf Cart</span>
+                            <span class="pill">3 Bed / 2.5 Bath</span><span class="pill">Private Pool</span><span class="pill">Beach Access</span>
                         </div>
-
-                        <p class="prop-desc">Designed for gatherings that turn into lifelong traditions. Expansive glass walls capture the morning surf, paired with an oversized wrap-around deck built specifically for starlit dining.</p>
-                        
                         <div class="prop-footer">
                             <div class="price">$380 <span>per night</span></div>
-                            <button class="btn" onclick="fakeAction('Redirecting safely to Airbnb to complete checkout for The Tidal Crest...')">Book on Airbnb</button>
+                            <button class="btn" style="padding: 12px 28px; font-size: 11px;" onclick="fakeAction('Redirecting to secure rental checkout...')">Reserve Dates</button>
                         </div>
                     </div>
                 </div>
 
+                <div class="property-card reveal delay-2">
+                    <div class="prop-img-wrapper">
+                        <div class="guest-badge">Up to 10 Guests</div>
+                        <img src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1000&q=80" alt="The Palmetto Retreat" class="prop-img">
+                    </div>
+                    <div class="prop-content">
+                        <div class="prop-meta"><span>SAVANNAH, GA</span><span>★ 4.93</span></div>
+                        <h3 class="prop-title">The Palmetto Retreat</h3>
+                        <p class="prop-tagline">Deep-water access and sprawling porches.</p>
+                        <div class="amenity-pills">
+                            <span class="pill">4 Bed / 3 Bath</span><span class="pill">Private Dock</span><span class="pill">Wrap Porch</span>
+                        </div>
+                        <div class="prop-footer">
+                            <div class="price">$450 <span>per night</span></div>
+                            <button class="btn" style="padding: 12px 28px; font-size: 11px;" onclick="fakeAction('Redirecting to secure rental checkout...')">Reserve Dates</button>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- REVIEWS MASONRY -->
     <section id="reviews" class="reviews">
         <div class="container">
-            <div class="section-header reveal">
-                <h2>Our Reputation Precedes Us</h2>
-                <p>We are incredibly proud to maintain Superhost status. Read what verified guests are saying about their stay.</p>
-            </div>
+            <span class="section-tag reveal">Reputation</span>
+            <h2 class="reveal delay-1">Guest Stories</h2>
             
             <div class="review-grid">
-                
-                <div class="review-card reveal">
-                    <div class="stars">★★★★★</div>
-                    <p class="review-text">"We only found out about this place because <b>a coworker wouldn't stop raving about it</b> at lunch. Now I completely get the hype. The beach access is a literal 30-second walk. We’ve already texted the link to three other couples."</p>
-                    <div class="reviewer-info">
-                        <div class="reviewer-avatar">S</div>
-                        <div class="reviewer-details">
-                            <p>Sarah & Marcus T.</p>
-                            <span>Stayed Sept 2025 • Sea Oat Hideaway</span>
-                        </div>
-                    </div>
-                </div>
-
                 <div class="review-card reveal delay-1">
-                    <div class="stars">★★★★★</div>
-                    <p class="review-text">"<b>Superhost standards are a massive understatement.</b> The cottage was immaculate, the sage and driftwood tones feel so upscale, and having the complimentary cruiser bikes ready for us made exploring East Beach seamless. A word-of-mouth treasure!"</p>
-                    <div class="reviewer-info">
-                        <div class="reviewer-avatar">H</div>
-                        <div class="reviewer-details">
-                            <p>The Henderson Family</p>
-                            <span>Stayed July 2025 • Driftwood Cottage</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="review-card reveal">
-                    <div class="stars">★★★★★</div>
-                    <p class="review-text">"My brother-in-law recommended Word of Mouth for our family reunion, and it exceeded every expectation. The Tidal Crest easily accommodated our group. <b>We will be talking about this trip for years.</b>"</p>
-                    <div class="reviewer-info">
-                        <div class="reviewer-avatar">D</div>
-                        <div class="reviewer-details">
-                            <p>David & Clara L.</p>
-                            <span>Stayed May 2025 • The Tidal Crest</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="review-card reveal delay-1">
-                    <div class="stars">★★★★★</div>
-                    <p class="review-text">"<b>A neighbor on St. Simons told me about this business</b>, and I am incredibly glad they did. I've stayed at premium rentals all over the East Coast, but the attention to detail here is unmatched. Five stars well deserved."</p>
                     <div class="reviewer-info">
                         <div class="reviewer-avatar">R</div>
-                        <div class="reviewer-details">
-                            <p>Dr. Robert P.</p>
-                            <span>Stayed April 2025 • Driftwood Cottage</span>
-                        </div>
+                        <div class="reviewer-details"><p>Rananda</p><span>Good Hope, Georgia</span></div>
                     </div>
+                    <div class="stars">★ ★ ★ ★ ★</div>
+                    <p class="review-text">"Anna was super responsive and sweet. She went out of her way to make sure we had access for our son that is in a wheelchair. Beautiful property and amazing host."</p>
                 </div>
 
+                <div class="review-card reveal delay-2">
+                    <div class="reviewer-info">
+                        <div class="reviewer-avatar" style="background: var(--van-blue); color: var(--contrast-light);">D</div>
+                        <div class="reviewer-details"><p>Dan</p><span>Lawrenceville, Georgia</span></div>
+                    </div>
+                    <div class="stars">★ ★ ★ ★ ★</div>
+                    <p class="review-text">"The house was great for our group of 10. Plenty of open space to hang out. Anna was great to work with - proactive and responsive from start to finish - thumbs up from me!!"</p>
+                </div>
+
+                <div class="review-card reveal delay-3">
+                    <div class="reviewer-info">
+                        <div class="reviewer-avatar" style="background: var(--contrast-dark); color: var(--van-gold);">T</div>
+                        <div class="reviewer-details"><p>Tedi</p><span>Beaufort, South Carolina</span></div>
+                    </div>
+                    <div class="stars">★ ★ ★ ★ ★</div>
+                    <p class="review-text">"My extended family and I stayed at Anna's house for a lovely long weekend. It is spacious, with excellent bathrooms, comfortable beds, and plenty of room to spread out."</p>
+                </div>
+
+                <div class="review-card reveal delay-1">
+                    <div class="reviewer-info">
+                        <div class="reviewer-avatar" style="background: #E2E8F0; color: var(--van-blue);">D</div>
+                        <div class="reviewer-details"><p>Dale</p><span>Standish, Maine</span></div>
+                    </div>
+                    <div class="stars">★ ★ ★ ★ ★</div>
+                    <p class="review-text">"Anna has a beautiful home and was able to accommodate our last minute reservation with grace and understanding. Hoping to come back some day in the future! Thank you Anna!"</p>
+                </div>
+                
+                <div class="review-card reveal delay-2">
+                    <div class="reviewer-info">
+                        <div class="reviewer-avatar" style="background: var(--van-gold); color: var(--contrast-dark);">B</div>
+                        <div class="reviewer-details"><p>Betcei</p><span>Huntsville, Alabama</span></div>
+                    </div>
+                    <div class="stars">★ ★ ★ ★ ★</div>
+                    <p class="review-text">"This home fit our needs perfectly. We ranged in age from infant to grandparents and there was more than enough space for all! The yard is large and makes you feel like you are secluded."</p>
+                </div>
+                
+                <div class="review-card reveal delay-3">
+                    <div class="reviewer-info">
+                        <div class="reviewer-avatar" style="background: var(--van-green); color: var(--contrast-light);">A</div>
+                        <div class="reviewer-details"><p>Alison & Daniel</p><span>Culloden, Georgia</span></div>
+                    </div>
+                    <div class="stars">★ ★ ★ ★ ★</div>
+                    <p class="review-text">"Great house! Good location. Ten minutes from downtown and ten minutes from the Towers wedding venue. The kids space upstairs was fantastic. We absolutely enjoyed our stay!"</p>
+                </div>
+            </div>
+
+            <div class="see-all-wrapper reveal delay-1">
+                <button class="btn btn-outline" style="padding: 16px 45px; font-size: 12px; border-color: var(--van-blue); color: var(--van-blue);" onclick="fakeAction('Opening 127 reviews on Host Profile...')">Read All 127 Reviews</button>
             </div>
         </div>
     </section>
 
-    <!-- DETAILED MEGA FOOTER -->
     <footer>
         <div class="container">
-            <div class="footer-grid">
-                
-                <!-- Brand Column -->
-                <div class="footer-col reveal">
-                    <span class="footer-logo">WORD OF MOUTH</span>
-                    <p>Boutique, Superhost-managed beach rentals nestled along the historic Georgia coast. We blend the seamless trust of Airbnb booking with the personalized touch of local, luxury hospitality.</p>
-                    <button class="btn btn-outline" style="padding: 10px 20px; font-size: 12px;" onclick="document.getElementById('huts').scrollIntoView({behavior: 'smooth'})">View Properties</button>
+            <div class="footer-top-grid reveal">
+                <div class="footer-brand">
+                    <h2>VANGUARD<span>ELITE PROPERTIES</span></h2>
+                    <p>Setting a new standard for premium coastal rentals. We blend the seamless trust of secure booking with the personalized touch of high-end architectural hospitality.</p>
                 </div>
 
-                <!-- Quick Links -->
-                <div class="footer-col reveal delay-1">
-                    <h4>Explore</h4>
-                    <ul class="footer-links">
-                        <li><a href="#huts">Tybee Island Rentals</a></li>
-                        <li><a href="#huts">St. Simons Rentals</a></li>
-                        <li><a href="#huts">Jekyll Island Rentals</a></li>
-                        <li><a href="#about">The Experience</a></li>
-                        <li><a href="#reviews">Guest Reputation</a></li>
+                <div class="footer-nav">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#rentals">Tybee Island</a></li>
+                        <li><a href="#rentals">St. Simons</a></li>
+                        <li><a href="#rentals">Santa Rosa</a></li>
+                        <li><a href="#rentals">Savannah</a></li>
                     </ul>
                 </div>
 
-                <!-- Contact -->
-                <div class="footer-col reveal delay-2">
-                    <h4>Contact Us</h4>
-                    <ul class="footer-links contact-info">
-                        <li>
-                            ✉️ <span><a href="mailto:hello@wordofmouthbeachrentals.com" class="contact-link">hello@wordofmouthbeachrentals.com</a></span>
-                        </li>
-                        <li>
-                            📞 <span><a href="tel:+19125550198" class="contact-link">+1 (912) 555-0198</a><br><small>(Text friendly for guests!)</small></span>
-                        </li>
-                        <li>
-                            📍 <span>Coastal Georgia, USA<br>Superhost HQ</span>
-                        </li>
-                    </ul>
+                <div class="footer-contact">
+                    <h4>Get in Touch</h4>
+                    <a href="mailto:hello@vanguardelite.com" class="contact-item">hello@vanguardelite.com</a>
+                    <a href="tel:+19125550198" class="contact-item">+1 (912) 555-0198</a>
+                    
+                    <div class="footer-newsletter">
+                        <h4>The VIP Guest List</h4>
+                        <form class="newsletter-input-group" onsubmit="fakeSubmit(event, 'Welcome to the VIP Guest List!')">
+                            <input type="email" placeholder="Email Address" required>
+                            <button type="submit">Subscribe</button>
+                        </form>
+                    </div>
                 </div>
-
-                <!-- Newsletter -->
-                <div class="footer-col reveal delay-3">
-                    <h4>The VIP List</h4>
-                    <p>Join our private mailing list to get early access to peak-season dates, cancellations, and exclusive returning-guest rates.</p>
-                    <form class="newsletter-form" onsubmit="fakeSubmit(event, 'You are on the list! Keep an eye on your inbox.')">
-                        <input type="email" placeholder="Email address" required>
-                        <button type="submit">→</button>
-                    </form>
-                </div>
-
             </div>
 
-            <div class="footer-bottom reveal">
-                <p>
-                    &copy; 2026 Word of Mouth Beach Rental. Securely booked via Airbnb Integration. <br>
-                    <span style="display: inline-block; margin-top: 5px;">Idea by <a href="https://www.skyloftdigital.com" target="_blank" class="skyloft-credit">Skyloft Digital</a></span>
-                </p>
-                <div class="social-links">
-                    <a href="#" onclick="fakeAction('Opening Instagram profile...')">Instagram</a>
-                    <a href="#" onclick="fakeAction('Opening Facebook page...')">Facebook</a>
-                    <a href="#" onclick="fakeAction('Opening Airbnb Host profile...')">Airbnb</a>
+            <div class="footer-bottom reveal delay-1">
+                <p>© 2026 VANGUARD ELITE PROPERTIES. Premium Coastal Rentals. Idea by <a href="https://www.skyloftdigital.com" target="_blank" class="skyloft-link">Skyloft Digital</a>.</p>
+                <div class="footer-socials">
+                    <a href="#" onclick="fakeAction('Opening Instagram...')">Instagram</a>
+                    <a href="#" onclick="fakeAction('Opening LinkedIn...')">LinkedIn</a>
+                    <a href="#" onclick="fakeAction('Opening Airbnb Profile...')">Airbnb</a>
                 </div>
             </div>
         </div>
     </footer>
 
-    <!-- JAVASCRIPT FOR PROTOTYPE FUNCTIONALITY & ANIMATIONS -->
     <script>
-        // Fake Button Actions for Prototype Demonstration
-        function fakeAction(message) {
-            alert(message);
+        let modalGuests = { adults: 1, children: 0, infants: 0, pets: 0 };
+
+        // Handle dropdown logic
+        function toggleLoginDropdown(event) {
+            event.stopPropagation();
+            document.getElementById('loginDropdown').classList.toggle('show');
         }
 
-        function fakeSubmit(event, message) {
-            event.preventDefault(); 
-            alert(message);
-            event.target.reset(); 
-        }
-
-        // Smooth scroll to top for logo click
-        function scrollToTop() {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        // Advanced Scroll Triggered Animations (Intersection Observer)
-        document.addEventListener('DOMContentLoaded', () => {
-            const observerOptions = {
-                root: null,
-                rootMargin: '0px',
-                threshold: 0.15 
-            };
-
-            const observer = new IntersectionObserver((entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('active');
+        // Close dropdown when clicking outside
+        window.onclick = function(event) {
+            if (!event.target.matches('.login-link')) {
+                var dropdowns = document.getElementsByClassName("login-dropdown");
+                for (var i = 0; i < dropdowns.length; i++) {
+                    var openDropdown = dropdowns[i];
+                    if (openDropdown.classList.contains('show')) {
+                        openDropdown.classList.remove('show');
                     }
-                });
-            }, observerOptions);
-
-            const revealElements = document.querySelectorAll('.reveal');
-            revealElements.forEach(el => observer.observe(el));
-
-            // Navbar slight shrink on scroll
-            window.addEventListener('scroll', () => {
-                const nav = document.getElementById('mainNav');
-                if (window.scrollY > 50) {
-                    nav.style.padding = '10px 0';
-                    nav.style.boxShadow = '0 4px 20px rgba(0,0,0,0.05)';
-                } else {
-                    nav.style.padding = '15px 0';
-                    nav.style.boxShadow = 'none';
                 }
+            }
+        }
+
+        function openSearchModal(focusField = null) { 
+            document.getElementById('searchModal').classList.add('active'); 
+            
+            if(focusField) {
+                setTimeout(() => {
+                    const el = document.getElementById(`modal-${focusField}`);
+                    if(el) el.focus();
+                }, 100);
+            }
+        }
+        
+        function closeSearchModal() { 
+            document.getElementById('searchModal').classList.remove('active'); 
+        }
+
+        function updateModalGuest(type, change) {
+            let newVal = modalGuests[type] + change;
+            if (type === 'adults' && newVal < 1) return;
+            if (newVal < 0) return;
+            
+            modalGuests[type] = newVal;
+            document.getElementById(`modal-count-${type}`).textContent = modalGuests[type];
+            
+            document.getElementById('modal-adult-sub').disabled = (modalGuests.adults <= 1);
+            document.getElementById('modal-child-sub').disabled = (modalGuests.children <= 0);
+            document.getElementById('modal-infant-sub').disabled = (modalGuests.infants <= 0);
+            document.getElementById('modal-pet-sub').disabled = (modalGuests.pets <= 0);
+            
+            syncDisplayData();
+        }
+
+        function syncDisplayData() {
+            let destVal = document.getElementById('modal-dest').value;
+            document.getElementById('display-dest').textContent = destVal ? destVal : "Select Location...";
+            
+            let checkIn = document.getElementById('modal-in').value;
+            let checkOut = document.getElementById('modal-out').value;
+            
+            document.getElementById('display-in').textContent = checkIn ? checkIn : "Add Date";
+            document.getElementById('display-out').textContent = checkOut ? checkOut : "Add Date";
+            
+            let total = modalGuests.adults + modalGuests.children;
+            let str = total === 1 ? "1 guest" : `${total} guests`;
+            if (modalGuests.infants > 0) str += `, ${modalGuests.infants} infant${modalGuests.infants > 1 ? 's' : ''}`;
+            if (modalGuests.pets > 0) str += `, ${modalGuests.pets} pet${modalGuests.pets > 1 ? 's' : ''}`;
+            document.getElementById('display-guests').textContent = str;
+        }
+
+        function fakeAction(msg) { alert(msg); }
+        function fakeSubmit(e, msg) { e.preventDefault(); alert(msg); closeSearchModal(); }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Scroll animations
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+            }, { threshold: 0.15 });
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+            // Setup variables for scroll interactions
+            const nav = document.getElementById('mainNav');
+            const mobileLogo = document.getElementById('mobileLogo');
+            const parallaxElements = document.querySelectorAll('.parallax-element');
+
+            // Scroll listener for nav and parallax
+            window.addEventListener('scroll', () => {
+                const scrolled = window.scrollY;
+
+                // Navbar Logic
+                if (scrolled > 50) {
+                    nav.classList.add('scrolled');
+                    if(window.innerWidth <= 950) mobileLogo.style.display = 'block';
+                } else {
+                    nav.classList.remove('scrolled');
+                    if(window.innerWidth <= 950) mobileLogo.style.display = 'none';
+                }
+
+                // Smooth Parallax Elements Logic
+                parallaxElements.forEach(el => {
+                    const speed = el.getAttribute('data-speed');
+                    // Calculate relative scroll position for smoother effect
+                    const rect = el.getBoundingClientRect();
+                    const elementCenter = rect.top + rect.height / 2;
+                    const windowCenter = window.innerHeight / 2;
+                    const offset = (elementCenter - windowCenter) * speed;
+                    
+                    el.style.transform = `translateY(${offset}px)`;
+                });
             });
         });
     </script>
